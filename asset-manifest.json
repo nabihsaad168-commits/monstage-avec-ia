@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/monstage-avec-ia/static/css/main.433b4993.css",
-    "main.js": "/monstage-avec-ia/static/js/main.43214b75.js",
+    "main.js": "/monstage-avec-ia/static/js/main.8b2b4935.js",
     "index.html": "/monstage-avec-ia/index.html",
     "main.433b4993.css.map": "/monstage-avec-ia/static/css/main.433b4993.css.map",
-    "main.43214b75.js.map": "/monstage-avec-ia/static/js/main.43214b75.js.map"
+    "main.8b2b4935.js.map": "/monstage-avec-ia/static/js/main.8b2b4935.js.map"
   },
   "entrypoints": [
     "static/css/main.433b4993.css",
-    "static/js/main.43214b75.js"
+    "static/js/main.8b2b4935.js"
   ]
 }
