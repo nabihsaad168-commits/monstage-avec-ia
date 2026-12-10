@@ -1,0 +1,363 @@
+/* ==========================================================
+   ASSISTANT IA STAGEFINDER (bulle de chat flottante)
+   Tout est préfixé "sfa-" pour ne pas toucher au reste du site.
+   Pour changer l'apparence, modifiez les variables ci-dessous.
+   ========================================================== */
+
+.sfa-root {
+  /* ---- PERSONNALISATION ---- */
+  --sfa-color: var(--primary, #2457d6);       /* couleur principale */
+  --sfa-color-dark: var(--primary-dark, #193fa6);
+  --sfa-bot-bg: #f0f4ff;                       /* fond des messages de l'assistant */
+  --sfa-width: 380px;                          /* largeur de la fenêtre */
+  --sfa-height: 560px;                         /* hauteur de la fenêtre */
+  --sfa-radius: 18px;                          /* arrondi de la fenêtre */
+
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Bouton flottant ---------- */
+.sfa-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sfa-color);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(36, 87, 214, 0.38);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sfa-launcher:hover {
+  background: var(--sfa-color-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(36, 87, 214, 0.45);
+}
+
+.sfa-launcher:focus-visible,
+.sfa-close:focus-visible,
+.sfa-form button:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.35);
+  outline-offset: 2px;
+}
+
+.sfa-launcher-ouvert .sfa-launcher-text {
+  display: none;
+}
+
+.sfa-launcher-ouvert {
+  width: 54px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ---------- Fenêtre ---------- */
+.sfa-panel {
+  width: var(--sfa-width);
+  height: var(--sfa-height);
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border, #e5eaf3);
+  border-radius: var(--sfa-radius);
+  box-shadow: 0 24px 60px rgba(21, 33, 59, 0.22);
+  overflow: hidden;
+  animation: sfa-apparition 0.22s ease;
+}
+
+@keyframes sfa-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- En-tête ---------- */
+.sfa-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--sfa-color);
+  color: #fff;
+}
+
+.sfa-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.sfa-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.sfa-title strong {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.sfa-title span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  opacity: 0.88;
+}
+
+.sfa-online {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  display: inline-block;
+}
+
+.sfa-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+
+.sfa-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Messages ---------- */
+.sfa-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--background, #f6f8fc);
+}
+
+.sfa-message {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sfa-message p {
+  margin: 0;
+}
+
+.sfa-message p + p,
+.sfa-message ul + p,
+.sfa-message p + ul {
+  margin-top: 8px;
+}
+
+.sfa-message ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.sfa-message li + li {
+  margin-top: 4px;
+}
+
+.sfa-message a {
+  color: var(--sfa-color);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sfa-bot {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--dark, #15213b);
+  border: 1px solid var(--border, #e5eaf3);
+  border-bottom-left-radius: 4px;
+}
+
+.sfa-user {
+  align-self: flex-end;
+  background: var(--sfa-color);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.sfa-erreur {
+  background: #fdecee;
+  border-color: #f5c2c7;
+  color: var(--danger, #c83945);
+}
+
+/* ---------- Indicateur "écrit..." ---------- */
+.sfa-typing {
+  display: flex;
+  gap: 5px;
+  padding: 14px 16px;
+}
+
+.sfa-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a7b2c8;
+  animation: sfa-points 1.1s infinite ease-in-out;
+}
+
+.sfa-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.sfa-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes sfa-points {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Suggestions ---------- */
+.sfa-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sfa-suggestions button {
+  background: #fff;
+  border: 1px solid var(--border, #e5eaf3);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: var(--text, #344054);
+  font-size: 12.5px;
+  transition: 0.2s ease;
+}
+
+.sfa-suggestions button:hover {
+  border-color: var(--sfa-color);
+  color: var(--sfa-color);
+}
+
+/* ---------- Zone de saisie ---------- */
+.sfa-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border-top: 1px solid var(--border, #e5eaf3);
+}
+
+.sfa-form input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border, #e5eaf3);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--dark, #15213b);
+  font-size: 14px;
+}
+
+.sfa-form input:focus {
+  outline: none;
+  border-color: var(--sfa-color);
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.12);
+}
+
+.sfa-form button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--sfa-color);
+  color: #fff;
+  transition: background 0.2s ease;
+}
+
+.sfa-form button:hover:not(:disabled) {
+  background: var(--sfa-color-dark);
+}
+
+.sfa-form button:disabled {
+  background: #c5cde0;
+  cursor: not-allowed;
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 600px) {
+  .sfa-root {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    align-items: flex-end;
+  }
+
+  .sfa-panel {
+    width: 100%;
+    height: min(78vh, 600px);
+  }
+
+  .sfa-launcher {
+    width: 54px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sfa-launcher-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfa-panel,
+  .sfa-typing span {
+    animation: none;
+  }
+}

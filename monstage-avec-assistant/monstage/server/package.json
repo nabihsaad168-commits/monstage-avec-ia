@@ -1,0 +1,21 @@
+{
+  "name": "stagefinder-assistant-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Petit serveur proxy qui garde la clé Gemini secrète pour l'assistant StageFinder",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://nabihsaad168-commits.github.io/monstage-avec-ia",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0"
+  }
+}
